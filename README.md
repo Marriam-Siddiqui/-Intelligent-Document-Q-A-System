@@ -1,8 +1,8 @@
-# _Intelligent Document Q&A System_
+# Intelligent Document Q&A System
 
 An intelligent document question-answering system that lets you ask questions about a PDF and receive answers grounded in the document content.
 
-## _Features_
+## Features
 
 - Loads and semantically chunks PDF content.
 - Uses Hugging Face embeddings with Chroma for vector search.
@@ -15,7 +15,16 @@ An intelligent document question-answering system that lets you ask questions ab
 - Checks generated answers against the retrieved document context.
 - Returns `I don't know.` when an answer is not supported by the PDF.
 
-## _How It Works_
+## Technology
+
+- Python
+- LangChain retrievers and Hugging Face sentence-transformer embeddings
+- Chroma for vector search and BM25 for keyword search
+- Cross-encoder reranking
+- Groq for answer generation
+- `pypdf` for extracting PDF text
+
+## How it works
 
 ```text
 sample.pdf
@@ -39,7 +48,7 @@ load_and_chunk.py
 	Groundedness guardrail
 ```
 
-## _Project Files_
+## Project files
 
 - `qa_app.py` - Main interactive document Q&A application.
 - `load_and_chunk.py` - Loads the PDF and creates semantic chunks.
@@ -48,7 +57,7 @@ load_and_chunk.py
 - `.env.example` - Template for required API credentials.
 - `.gitignore` - Keeps credentials and local generated files out of Git.
 
-## _Requirements_
+## Requirements
 
 - Python 3.10 or newer
 - A Groq API key
@@ -60,7 +69,7 @@ Install the Python packages used by the project:
 pip install python-dotenv langchain-huggingface langchain-chroma langchain-groq langchain-community langchain-experimental langchain-classic sentence-transformers pypdf rank-bm25
 ```
 
-## _Configuration_
+## Configuration
 
 Create a local `.env` file from the template:
 
@@ -77,7 +86,7 @@ HF_TOKEN=your_hugging_face_token
 
 Never commit `.env` or paste real API keys into source files. The file is excluded by `.gitignore`.
 
-## _Run The Project_
+## Run the project
 
 1. Build the local vector store:
 
@@ -95,12 +104,12 @@ Never commit `.env` or paste real API keys into source files. The file is exclud
 
 The first run may download embedding and reranking models. The generated `chroma_db/` directory is local runtime data and is intentionally excluded from the repository.
 
-## _Answering Strategy_
+## Answering strategy
 
 For a normal question, the application retrieves relevant chunks using both semantic and keyword search. It then reranks those chunks, sends the selected context to the language model, and checks whether the generated answer is supported by that context.
 
 Summary questions use all available document chunks so the response can describe the complete PDF. Conversation history is used only to resolve follow-up references such as `it`, `that`, or `they`.
 
-## _Security Note_
+## Security
 
 API credentials are required to run the application but are not part of the repository. If a key is ever exposed, revoke it and generate a replacement immediately.
